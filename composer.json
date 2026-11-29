@@ -1,7 +1,7 @@
 {
     "name": "floor9design/json-api-formatter",
     "type": "library",
-    "description": "A set of classes that allow for creating JSON API compliant objects",
+    "description": "Add easy to use extensible JSON:API errors in the Laravel framework",
     "keywords": [
         "floor9design",
         "jsonapi",
