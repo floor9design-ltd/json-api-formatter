@@ -30,7 +30,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Floor9design\\JsonApiFormatter\\": "src",
+            "Floor9design\\JsonApiFormatter\\": "src"
         }
     },
     "autoload-dev": {
