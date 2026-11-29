@@ -12,7 +12,7 @@
  * @copyright Floor9design Ltd
  * @license   MIT
  * @version   2.0.3
- * @link      https://www.floor9design.com
+ * @link      https://floor9design.com
  * @since     File available since pre-release development cycle
  *
  */
@@ -30,7 +30,7 @@ use Exception;
  * @copyright Floor9design Ltd
  * @license   MIT
  * @version   2.0.3
- * @link      https://www.floor9design.com
+ * @link      https://floor9design.com
  * @since     File available since pre-release development cycle
  * @see       https://jsonapi.org/format/
  */
