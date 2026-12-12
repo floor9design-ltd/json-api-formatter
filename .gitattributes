@@ -1,0 +1,16 @@
+# Ignore files when NOT in development:
+
+## Docker development environment
+/.docker/ export-ignore
+/compose.yaml export-ignore
+/compose.yml export-ignore
+/docker-compose.yaml export-ignore
+/docker-compose.yml export-ignore
+
+## Tests, CI and development tooling
+/tests/ export-ignore
+/.github/ export-ignore
+/phpunit.xml export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon export-ignore
+/phpstan.neon.dist export-ignore

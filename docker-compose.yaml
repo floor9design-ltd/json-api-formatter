@@ -1,0 +1,12 @@
+services:
+  app:
+    container_name: laravel-json-api-formatter-app
+    build:
+      context: .
+      dockerfile: .docker/app/Dockerfile
+    command: [ "sleep", "infinity" ]
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_ENV: testing
+      COMPOSER_HOME: /tmp/composer
