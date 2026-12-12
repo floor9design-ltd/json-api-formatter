@@ -22,3 +22,4 @@ vendor
 docs/tests/*
 docs/phpdoc/*
 /.phpunit.cache
+/.phpunit.result.cache
