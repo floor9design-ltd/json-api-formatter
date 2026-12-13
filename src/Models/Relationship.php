@@ -12,7 +12,7 @@
  * @copyright Floor9design Ltd
  * @license   MIT
  * @version   2.0.3
- * @link      https://floor9design.com
+ * @link      https://www.floor9design.com
  * @since     File available since pre-release development cycle
  *
  */
@@ -38,7 +38,7 @@ use stdClass;
  * @copyright Floor9design Ltd
  * @license   MIT
  * @version   2.0.3
- * @link      https://floor9design.com
+ * @link      https://www.floor9design.com
  * @link      https://jsonapi.org/
  * @link      https://jsonapi-validator.herokuapp.com/
  * @since     File available since pre-release development cycle
@@ -52,6 +52,13 @@ class Relationship implements RelationshipInterface
      * @var DataResourceInterface|array<DataResourceInterface>|null
      */
     protected DataResourceInterface|array|null $data;
+
+    /**
+     * Whether resource linkage has been explicitly set.
+     *
+     * @var bool
+     */
+    protected bool $has_data = false;
 
     /**
      * @var LinksInterface|null
@@ -86,13 +93,14 @@ class Relationship implements RelationshipInterface
             foreach ($data as $value) {
                 if (!$value instanceof DataResourceInterface) {
                     throw new JsonApiFormatterException(
-                        'Data must be instance of or array of DataResourceInterface objects'
+                        'Data must be instance of or array of DataResourceInterface objects',
                     );
                 }
             }
         }
 
         $this->data = $data;
+        $this->hasData = true;
         return $this;
     }
 
@@ -149,12 +157,17 @@ class Relationship implements RelationshipInterface
     public function __construct(
         DataResourceInterface|array|null $data = null,
         ?LinksInterface $links = null,
-        ?MetaInterface $meta = null
+        ?MetaInterface $meta = null,
     ) {
+        $this->data = null;
+
         $this
             ->setLinks($links)
-            ->setData($data)
             ->setMeta($meta);
+
+        if ($data !== null || ($links === null && $meta === null)) {
+            $this->setData($data);
+        }
     }
 
     /**
@@ -169,10 +182,14 @@ class Relationship implements RelationshipInterface
             $response['data'] = $this->getData()->process();
         } elseif (is_array($this->getData())) {
             $data_array = [];
+
             foreach ($this->getData() as $data_resource_item) {
                 $data_array[] = $data_resource_item->process();
             }
+
             $response['data'] = $data_array;
+        } elseif ($this->hasData) {
+            $response['data'] = null;
         }
 
         if ($this->getLinks() instanceof LinksInterface) {
